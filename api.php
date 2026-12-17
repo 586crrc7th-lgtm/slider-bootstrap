@@ -6,9 +6,9 @@ $dsn = "pgsql:host=".$p['host'].";port=".($p['port']??5432).";dbname=".ltrim($p[
 $pdo = new PDO($dsn, $p['user'], $p['pass']);
 $pdo->exec("CREATE TABLE IF NOT EXISTS imagenes (id SERIAL PRIMARY KEY, titulo VARCHAR(100), descripcion TEXT, ruta TEXT)");
 $datos = [
- ['Lionel Messi','Futbolista argentino','https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Lionel-Messi-Argentina-2022-FIFA-World-Cup_sharpness.jpg/800px-Lionel-Messi-Argentina-2022-FIFA-World-Cup_sharpness.jpg'],
- ['Khvicha Kvaratskhelia','Futbolista georgiano del PSG','https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Kvaratskhelia_asse_psg_2425.png/800px-Kvaratskhelia_asse_psg_2425.png'],
- ['Marc Márquez','Piloto español de MotoGP','https://upload.wikimedia.org/wikipedia/commons/thumb/a/a7/Marc_Marquez_at_the_2026_Spanish_Grand_Prix_%28cropped%29.jpg/800px-Marc_Marquez_at_the_2026_Spanish_Grand_Prix_%28cropped%29.jpg']
+ ['Lionel Messi','Futbolista argentino','https://commons.wikimedia.org/wiki/Special:FilePath/Lionel-Messi-Argentina-2022-FIFA-World-Cup_sharpness.jpg?width=800'],
+ ['Khvicha Kvaratskhelia','Futbolista georgiano del PSG','https://commons.wikimedia.org/wiki/Special:FilePath/Kvaratskhelia_asse_psg_2425.png?width=800'],
+ ['Marc Márquez','Piloto español de MotoGP','https://commons.wikimedia.org/wiki/Special:FilePath/Marc_Marquez_at_the_2026_Spanish_Grand_Prix_(cropped).jpg?width=800']
 ];
 $pdo->exec("DELETE FROM imagenes");
 $stmt = $pdo->prepare("INSERT INTO imagenes (titulo, descripcion, ruta) VALUES (?, ?, ?)");
